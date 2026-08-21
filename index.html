@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahima Computer Academy</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7fb;
+    color:#222;
+}
+
+header{
+    background:linear-gradient(135deg,#1428a0,#007bff);
+    color:white;
+    padding:15px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#ffd700;
+}
+
+.hero{
+    min-height:600px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:21px;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    background:#ff9800;
+    color:white;
+    padding:13px 22px;
+    border-radius:8px;
+    text-decoration:none;
+    margin:5px;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#e68900;
+}
+
+section{
+    padding:65px 7%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.title h2{
+    font-size:35px;
+    color:#1428a0;
+}
+
+.title p{
+    margin-top:8px;
+    color:#666;
+}
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:15px;
+    box-shadow:0 5px 20px #aaa;
+}
+
+.about-text h2{
+    color:#1428a0;
+    margin-bottom:15px;
+}
+
+.about-text p{
+    line-height:1.8;
+}
+
+.courses{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:22px;
+}
+
+.course{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 18px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+.course:hover{
+    transform:translateY(-7px);
+}
+
+.course img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+}
+
+.course-content{
+    padding:20px;
+}
+
+.course-content h3{
+    color:#1428a0;
+    margin-bottom:10px;
+}
+
+.course-content p{
+    margin:7px 0;
+}
+
+.fee{
+    color:#008000;
+    font-weight:bold;
+}
+
+.duration{
+    color:#e65100;
+    font-weight:bold;
+}
+
+.facilities{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.facility{
+    background:white;
+    padding:25px;
+    text-align:center;
+    border-radius:12px;
+    box-shadow:0 5px 15px #ddd;
+}
+
+.facility .icon{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+.teachers{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+}
+
+.teacher{
+    background:white;
+    text-align:center;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px #ddd;
+}
+
+.teacher img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+.teacher h3{
+    color:#1428a0;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.login-area{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:25px;
+}
+
+.login-box{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 18px #ddd;
+}
+
+.login-box h3{
+    color:#1428a0;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.login-box input{
+    width:100%;
+    padding:13px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:7px;
+}
+
+.login-box button{
+    width:100%;
+    padding:13px;
+    border:0;
+    background:#1428a0;
+    color:white;
+    border-radius:7px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.login-box button:hover{
+    background:#007bff;
+}
+
+.contact{
+    background:#1428a0;
+    color:white;
+}
+
+.contact-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.contact-info{
+    line-height:2;
+    font-size:17px;
+}
+
+.map iframe{
+    width:100%;
+    height:300px;
+    border:0;
+    border-radius:12px;
+}
+
+footer{
+    background:#08145c;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.whatsapp{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#25D366;
+    color:white;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    text-decoration:none;
+    z-index:2000;
+    box-shadow:0 4px 15px #555;
+}
+
+.call{
+    position:fixed;
+    left:20px;
+    bottom:20px;
+    background:#007bff;
+    color:white;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    text-decoration:none;
+    z-index:2000;
+    box-shadow:0 4px 15px #555;
+}
+
+@media(max-width:800px){
+
+    header{
+        flex-direction:column;
+        gap:12px;
+    }
+
+    nav{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    nav a{
+        font-size:13px;
+        margin:5px;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .hero p{
+        font-size:17px;
+    }
+
+    .about,
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+💻 Mahima Computer Academy
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#courses">Courses</a>
+<a href="#facilities">Facilities</a>
+<a href="#teachers">Teachers</a>
+<a href="#gallery">Gallery</a>
+<a href="#login">Login</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div>
+
+<h1>Mahima Computer Academy</h1>
+
+<p>
+Learn Computer Skills • Build Your Career • Become Future Ready
+</p>
+
+<a href="#courses" class="btn">View Courses</a>
+
+<a href="#contact" class="btn">Contact Us</a>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="title">
+
+<h2>About Mahima Computer Academy</h2>
+
+<p>Best Computer Education & Career Training</p>
+
+</div>
+
+<div class="about">
+
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80">
+
+<div class="about-text">
+
+<h2>Welcome to Mahima Computer Academy</h2>
+
+<p>
+Mahima Computer Academy ek modern computer training institute hai
+jahan students ko basic computer se lekar advanced technology tak
+ki training di jati hai.
+</p>
+
+<br>
+
+<p>
+Hamare courses practical training, experienced teachers aur
+career-oriented learning par based hain.
+</p>
+
+<br>
+
+<p>
+🎓 Beginner se Advanced Level tak courses<br>
+💻 Practical Computer Lab<br>
+👨‍🏫 Experienced Teachers<br>
+📜 Course Certificate<br>
+🚀 Career Guidance
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- COURSES -->
+
+<section id="courses">
+
+<div class="title">
+
+<h2>Our Popular Courses</h2>
+
+<p>Choose the best course for your career</p>
+
+</div>
+
+<div class="courses">
+
+
+<div class="course">
+
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=700&q=80">
+
+<div class="course-content">
+
+<h3>CCC</h3>
+
+<p>Basic Computer & Internet</p>
+
+<p class="fee">Fees: ₹2,500</p>
+
+<p class="duration">Duration: 3 Months</p>
+
+</div>
+
+</div>
+
+
+<div class="course">
+
+<img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=80">
+
+<div class="course-content">
+
+<h3>Tally Prime</h3>
+
+<p>Accounting & GST</p>
+
+<p class="fee">Fees: ₹5,000</p>
+
+<p class="duration">Duration: 3 Months</p>
+
+</div>
+
+</div>
+
+
+<div class="course">
+
+<img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=700&q=80">
+
+<div class="course-content">
+
+<h3>Python</h3>
+
+<p>Python Programming</p>
+
+<p class="fee">Fees: ₹7,500</p>
+
+<p class="duration">Duration: 4 Months</p>
+
+</div>
+
+</div>
+
+
+<div class="course">
+
+<img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=700&q=80">
+
+<div class="course-content">
+
+<h3>Java</h3>
+
+<p>Core Java Programming</p>
+
+<p class="fee">Fees: ₹8,000</p>
+
+<p class="duration">Duration: 5 Months</p>
+
+</div>
+
+</div>
+
+
+<div class="course">
+
+<img src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=700&q=80">
+
+<div class="course-content">
+
+<h3>HTML & CSS</h3>
+
+<p>Web Design & Development</p>
+
+<p class="fee">Fees: ₹5,000</p>
+
+<p class="duration">Duration: 3 Months</p>
+
+</div>
+
+</div>
+
+
+<div class="course">
+
+<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80">
+
+<div class="course-content">
+
+<h3>Data Analytics</h3>
+
+<p>Excel, SQL, Power BI & Analytics</p>
+
+<p class="fee">Fees: ₹12,000</p>
+
+<p class="duration">Duration: 6 Months</p>
+
+</div>
+
+</div>
+
+
+<div class="course">
+
+<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=80">
+
+<div class="course-content">
+
+<h3>Artificial Intelligence</h3>
+
+<p>AI Fundamentals & Tools</p>
+
+<p class="fee">Fees: ₹15,000</p>
+
+<p class="duration">Duration: 6 Months</p>
+
+</div>
+
+</div>
+
+
+<div class="course">
+
+<img src="https://images.unsplash.com/photo-1676299081847-824916de030a?auto=format&fit=crop&w=700&q=80">
+
+<div class="course-content">
+
+<h3>ChatGPT & Generative AI</h3>
+
+<p>AI Tools & Prompt Engineering</p>
+
+<p class="fee">Fees: ₹7,000</p>
+
+<p class="duration">Duration: 2 Months</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- FACILITIES -->
+
+<section id="facilities">
+
+<div class="title">
+
+<h2>Our Facilities</h2>
+
+<p>Modern facilities for better learning</p>
+
+</div>
+
+<div class="facilities">
+
+<div class="facility">
+<div class="icon">💻</div>
+<h3>Computer Lab</h3>
+<p>Modern computers with practical training.</p>
+</div>
+
+<div class="facility">
+<div class="icon">📶</div>
+<h3>High Speed Internet</h3>
+<p>Fast internet facility for students.</p>
+</div>
+
+<div class="facility">
+<div class="icon">👨‍🏫</div>
+<h3>Expert Teachers</h3>
+<p>Experienced and supportive faculty.</p>
+</div>
+
+<div class="facility">
+<div class="icon">📜</div>
+<h3>Certificate</h3>
+<p>Course completion certificate.</p>
+</div>
+
+<div class="facility">
+<div class="icon">🎯</div>
+<h3>Career Guidance</h3>
+<p>Career and job guidance for students.</p>
+</div>
+
+<div class="facility">
+<div class="icon">🕐</div>
+<h3>Flexible Batches</h3>
+<p>Morning and evening batches available.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TEACHERS -->
+
+<section id="teachers">
+
+<div class="title">
+
+<h2>Our Teachers</h2>
+
+<p>Learn from experienced faculty</p>
+
+</div>
+
+<div class="teachers">
+
+<div class="teacher">
+
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+
+<h3>Mr. Rahul Sharma</h3>
+
+<p>Python & Java Trainer</p>
+
+</div>
+
+
+<div class="teacher">
+
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+<h3>Ms. Priya Verma</h3>
+
+<p>Web Development Trainer</p>
+
+</div>
+
+
+<div class="teacher">
+
+<img src="https://randomuser.me/api/portraits/men/45.jpg">
+
+<h3>Mr. Amit Kumar</h3>
+
+<p>Tally & Accounting Trainer</p>
+
+</div>
+
+
+<div class="teacher">
+
+<img src="https://randomuser.me/api/portraits/women/65.jpg">
+
+<h3>Ms. Neha Singh</h3>
+
+<p>AI & Data Analytics Trainer</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<div class="title">
+
+<h2>Academy Gallery</h2>
+
+<p>Our classroom & learning environment</p>
+
+</div>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80">
+
+<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=700&q=80">
+
+<img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80">
+
+<img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=700&q=80">
+
+</div>
+
+</section>
+
+
+<!-- LOGIN -->
+
+<section id="login">
+
+<div class="title">
+
+<h2>Login Portal</h2>
+
+<p>Student, Admin & Personal Login</p>
+
+</div>
+
+<div class="login-area">
+
+
+<div class="login-box">
+
+<h3>🎓 Student Login</h3>
+
+<input type="text" placeholder="Student ID">
+
+<input type="password" placeholder="Password">
+
+<button onclick="login('Student')">Student Login</button>
+
+</div>
+
+
+<div class="login-box">
+
+<h3>👨‍💼 Admin Login</h3>
+
+<input type="text" placeholder="Admin Username">
+
+<input type="password" placeholder="Password">
+
+<button onclick="login('Admin')">Admin Login</button>
+
+</div>
+
+
+<div class="login-box">
+
+<h3>👨‍🏫 Personal / Staff Login</h3>
+
+<input type="text" placeholder="Staff ID">
+
+<input type="password" placeholder="Password">
+
+<button onclick="login('Personal')">Personal Login</button>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+<div class="title">
+
+<h2 style="color:white;">Contact Us</h2>
+
+<p style="color:white;">Get in touch with Mahima Computer Academy</p>
+
+</div>
+
+<div class="contact-container">
+
+<div class="contact-info">
+
+<h2>📍 Mahima Computer Academy</h2>
+
+<p>📞 Mobile: +91 98765 43210</p>
+
+<p>💬 WhatsApp: +91 98765 43210</p>
+
+<p>📧 Email: mahimacomputeracademy@gmail.com</p>
+
+<p>📍 Address: Main Market, Meerut, Uttar Pradesh, India</p>
+
+<p>🕐 Timing: 8:00 AM - 7:00 PM</p>
+
+<br>
+
+<a class="btn" href="tel:+919876543210">📞 Call Now</a>
+
+<a class="btn"
+href="https://wa.me/919876543210"
+target="_blank">
+💬 WhatsApp
+</a>
+
+</div>
+
+
+<div class="map">
+
+<iframe
+src="https://www.google.com/maps?q=Meerut,Uttar Pradesh&output=embed">
+</iframe>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>© 2026 Mahima Computer Academy. All Rights Reserved.</p>
+
+<p>Designed for Mahima Computer Academy</p>
+
+</footer>
+
+
+<!-- WHATSAPP -->
+
+<a class="whatsapp"
+href="https://wa.me/919876543210"
+target="_blank">
+💬
+</a>
+
+
+<!-- CALL -->
+
+<a class="call"
+href="tel:+919876543210">
+📞
+</a>
+
+
+<script>
+
+function login(type){
+
+    alert(type + " Login Demo Successfully Opened!");
+
+}
+
+</script>
+
+</body>
+</html>
